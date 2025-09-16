@@ -2,20 +2,15 @@ import React, { useState } from 'react';
 import {
   Box,
   Button,
-  VStack,
   HStack,
   Text,
   Badge,
   IconButton,
   Table,
-  
-  
-  
-  
-  
-  
 } from '@chakra-ui/react';
 import { FiPlus, FiMapPin, FiEdit2, FiTrash2 } from 'react-icons/fi';
+import { PageWrapper } from '../components/PageWrapper';
+import { EmptyState } from '../components/EmptyState';
 
 interface Location {
   id: string;
@@ -58,8 +53,6 @@ function LocationsPage() {
     }
   ]);
 
-  const bgColor = 'white';
-  const borderColor = 'gray.200';
 
   const formatTimestamp = (timestamp: string) => {
     const date = new Date(timestamp);
@@ -80,24 +73,16 @@ function LocationsPage() {
   };
 
   return (
-    <Box p={4} maxWidth="1200px" mx="auto">
-      <Box
-        bg={bgColor}
-        borderRadius="lg"
-        p={6}
-        border="1px solid"
-        borderColor={borderColor}
-      >
-        <VStack align="stretch" gap={4}>
-          <HStack justify="space-between">
-            <Text fontSize="2xl" fontWeight="bold">Locations</Text>
-            <Button
-              colorPalette="blue"
-              onClick={addDummyLocation}
-            >
-              <FiPlus /> Add Location
-            </Button>
-          </HStack>
+    <PageWrapper>
+      <HStack justify="space-between">
+        <Text fontSize="2xl" fontWeight="bold">Locations</Text>
+        <Button
+          colorPalette="blue"
+          onClick={addDummyLocation}
+        >
+          <FiPlus /> Add Location
+        </Button>
+      </HStack>
 
           <Box overflowX="auto">
             <Table.Root>
@@ -158,20 +143,15 @@ function LocationsPage() {
                   </Table.Row>
                 ))}
                 {locations.length === 0 && (
-                  <Table.Row>
-                    <Table.Cell colSpan={6}>
-                      <Text textAlign="center" color="gray.500">
-                        No locations yet. Create your first location to get started.
-                      </Text>
-                    </Table.Cell>
-                  </Table.Row>
+                  <EmptyState
+                    colSpan={6}
+                    message="No locations yet. Create your first location to get started."
+                  />
                 )}
               </Table.Body>
             </Table.Root>
           </Box>
-        </VStack>
-      </Box>
-    </Box>
+    </PageWrapper>
   );
 }
 

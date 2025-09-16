@@ -1,25 +1,24 @@
 import React, { useState, useRef } from 'react';
 import { Box, Flex, IconButton, Text } from '@chakra-ui/react';
-import { FiUser, FiMapPin, FiUsers, FiSettings } from 'react-icons/fi';
 import MapBackground from './components/MapBackground';
 import IdentitiesPage from './pages/IdentitiesPage';
 import LocationsPage from './pages/LocationsPage';
 import ContactsPage from './pages/ContactsPage';
 import SettingsPage from './pages/SettingsPage';
+import { theme } from './constants/theme';
+import { type Page, navigationItems } from './constants/navigation';
 
-type Page = 'identities' | 'locations' | 'contacts' | 'settings' | null;
+type CurrentPage = Page | null;
 
 interface MapBackgroundRef {
   clearMarkers: () => void;
 }
 
 function App() {
-  const [currentPage, setCurrentPage] = useState<Page>(null);
-  const bgColor = 'white';
-  const borderColor = 'gray.200';
+  const [currentPage, setCurrentPage] = useState<CurrentPage>(null);
   const mapRef = useRef<MapBackgroundRef>(null);
 
-  const handlePageChange = (page: Page) => {
+  const handlePageChange = (page: CurrentPage) => {
     if (currentPage === page) {
       // Closing the current page
       setCurrentPage(null);
@@ -39,9 +38,9 @@ function App() {
         left={0}
         right={0}
         height="60px"
-        bg={bgColor}
+        bg={theme.colors.bg}
         borderBottom="1px solid"
-        borderColor={borderColor}
+        borderColor={theme.colors.border}
         alignItems="center"
         justifyContent="space-between"
         px={4}
@@ -52,38 +51,20 @@ function App() {
         </Text>
         
         <Flex gap={2}>
-          <IconButton
-            aria-label="Identities"
-            onClick={() => handlePageChange('identities')}
-            colorPalette={currentPage === 'identities' ? 'blue' : 'gray'}
-            variant={currentPage === 'identities' ? 'solid' : 'ghost'}
-          >
-            <FiUser />
-          </IconButton>
-          <IconButton
-            aria-label="Locations"
-            onClick={() => handlePageChange('locations')}
-            colorPalette={currentPage === 'locations' ? 'blue' : 'gray'}
-            variant={currentPage === 'locations' ? 'solid' : 'ghost'}
-          >
-            <FiMapPin />
-          </IconButton>
-          <IconButton
-            aria-label="Contacts"
-            onClick={() => handlePageChange('contacts')}
-            colorPalette={currentPage === 'contacts' ? 'blue' : 'gray'}
-            variant={currentPage === 'contacts' ? 'solid' : 'ghost'}
-          >
-            <FiUsers />
-          </IconButton>
-          <IconButton
-            aria-label="Settings"
-            onClick={() => handlePageChange('settings')}
-            colorPalette={currentPage === 'settings' ? 'blue' : 'gray'}
-            variant={currentPage === 'settings' ? 'solid' : 'ghost'}
-          >
-            <FiSettings />
-          </IconButton>
+          {navigationItems.map((item) => {
+            const Icon = item.icon;
+            return (
+              <IconButton
+                key={item.id}
+                aria-label={item.label}
+                onClick={() => handlePageChange(item.id)}
+                colorPalette={currentPage === item.id ? 'blue' : 'gray'}
+                variant={currentPage === item.id ? 'solid' : 'ghost'}
+              >
+                <Icon />
+              </IconButton>
+            );
+          })}
         </Flex>
       </Flex>
 

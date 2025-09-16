@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import {
   Box,
   Button,
-  VStack,
   HStack,
+  VStack,
   Text,
   IconButton,
   Input,
@@ -14,10 +14,10 @@ import {
 import { FiPlus, FiCopy, FiTrash2 } from 'react-icons/fi';
 import { toaster } from '../components/ui/toaster';
 import { Avatar } from '../components/ui/avatar';
+import { PageWrapper } from '../components/PageWrapper';
+import { EmptyState } from '../components/EmptyState';
 import {
   Modal,
-  ModalOverlay,
-  ModalContent,
   ModalHeader,
   ModalBody,
   ModalFooter,
@@ -69,8 +69,6 @@ function ContactsPage() {
   const [newContactNpub, setNewContactNpub] = useState('');
   const [newContactName, setNewContactName] = useState('');
   const { isOpen, onOpen, onClose } = useDisclosure();
-  const bgColor = 'white';
-  const borderColor = 'gray.200';
 
   const copyToClipboard = (text: string, label: string) => {
     navigator.clipboard.writeText(text);
@@ -136,24 +134,16 @@ function ContactsPage() {
   };
 
   return (
-    <Box p={4} maxWidth="1200px" mx="auto">
-      <Box
-        bg={bgColor}
-        borderRadius="lg"
-        p={6}
-        border="1px solid"
-        borderColor={borderColor}
-      >
-        <VStack align="stretch" gap={4}>
-          <HStack justify="space-between">
-            <Text fontSize="2xl" fontWeight="bold">Contacts</Text>
-            <Button
-              colorPalette="blue"
-              onClick={onOpen}
-            >
-              <FiPlus /> Add Contact
-            </Button>
-          </HStack>
+    <PageWrapper>
+      <HStack justify="space-between">
+        <Text fontSize="2xl" fontWeight="bold">Contacts</Text>
+        <Button
+          colorPalette="blue"
+          onClick={onOpen}
+        >
+          <FiPlus /> Add Contact
+        </Button>
+      </HStack>
 
           <Box overflowX="auto">
             <Table.Root>
@@ -207,26 +197,19 @@ function ContactsPage() {
                   </Table.Row>
                 ))}
                 {contacts.length === 0 && (
-                  <Table.Row>
-                    <Table.Cell colSpan={4}>
-                      <Text textAlign="center" color="gray.500">
-                        No contacts yet. Add your first contact to get started.
-                      </Text>
-                    </Table.Cell>
-                  </Table.Row>
+                  <EmptyState
+                    colSpan={4}
+                    message="No contacts yet. Add your first contact to get started."
+                  />
                 )}
               </Table.Body>
             </Table.Root>
           </Box>
-        </VStack>
-      </Box>
 
       <Modal isOpen={isOpen} onClose={onClose}>
-        <ModalOverlay />
-        <ModalContent>
-          <ModalHeader>Add New Contact</ModalHeader>
-          <ModalCloseButton />
-          <ModalBody>
+        <ModalHeader>Add New Contact</ModalHeader>
+        <ModalCloseButton />
+        <ModalBody>
             <VStack gap={4}>
               <Field.Root>
                 <Field.Label>Display Name</Field.Label>
@@ -258,9 +241,8 @@ function ContactsPage() {
               Add Contact
             </Button>
           </ModalFooter>
-        </ModalContent>
       </Modal>
-    </Box>
+    </PageWrapper>
   );
 }
 
