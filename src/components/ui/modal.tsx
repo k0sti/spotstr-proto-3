@@ -12,8 +12,14 @@ export function Modal({ isOpen, onClose, size = 'md', children }: ModalProps) {
   return (
     <Dialog.Root 
       open={isOpen} 
-      onOpenChange={(e) => !e.open && onClose()}
+      onOpenChange={(details) => {
+        if (!details.open) {
+          onClose();
+        }
+      }}
       size={size}
+      lazyMount
+      unmountOnExit
     >
       <Dialog.Backdrop />
       <Dialog.Positioner>
@@ -25,9 +31,13 @@ export function Modal({ isOpen, onClose, size = 'md', children }: ModalProps) {
   );
 }
 
-export const ModalOverlay = Dialog.Backdrop;
-export const ModalContent = React.Fragment;
-export const ModalHeader = Dialog.Header;
+export const ModalOverlay = () => null; // Already rendered in Modal component
+export const ModalContent = ({ children }: { children: React.ReactNode }) => <>{children}</>;
+export const ModalHeader = ({ children }: { children: React.ReactNode }) => (
+  <Dialog.Header>
+    <Dialog.Title>{children}</Dialog.Title>
+  </Dialog.Header>
+);
 export const ModalCloseButton = Dialog.CloseTrigger;
 export const ModalBody = Dialog.Body;
 export const ModalFooter = Dialog.Footer;

@@ -9,8 +9,6 @@ import {
 import { RadioGroup, Radio } from '../components/ui/radio';
 import {
   Modal,
-  ModalOverlay,
-  ModalContent,
   ModalHeader,
   ModalFooter,
   ModalBody,
@@ -171,11 +169,9 @@ function NewIdentityModal({ isOpen, onClose, onSave }: NewIdentityModalProps) {
 
   return (
     <Modal isOpen={isOpen} onClose={handleClose} size="md">
-      <ModalOverlay />
-      <ModalContent>
-        <ModalHeader>New Identity</ModalHeader>
-        <ModalCloseButton />
-        <ModalBody>
+      <ModalHeader>New Identity</ModalHeader>
+      <ModalCloseButton />
+      <ModalBody>
           <VStack gap={4} align="stretch">
             <RadioGroup.Root value={method} onValueChange={(e) => setMethod(e.value as any)}>
               <VStack align="stretch" gap={3}>
@@ -249,7 +245,6 @@ function NewIdentityModal({ isOpen, onClose, onSave }: NewIdentityModalProps) {
              'Connect'}
           </Button>
         </ModalFooter>
-      </ModalContent>
     </Modal>
   );
 }

@@ -7,7 +7,6 @@ import {
   Text, 
   IconButton,
   Badge,
-  useDisclosure,
   Table,
   
   
@@ -31,9 +30,12 @@ interface Identity {
 
 function IdentitiesPage() {
   const [identities, setIdentities] = useState<Identity[]>([]);
-  const { isOpen, onOpen, onClose } = useDisclosure();
+  const [showModal, setShowModal] = useState(false);
   const bgColor = 'white';
   const borderColor = 'gray.200';
+  
+  // Debug
+  console.log('Modal showModal:', showModal);
 
   useEffect(() => {
     const stored = localStorage.getItem('nostr-identities');
@@ -99,7 +101,10 @@ function IdentitiesPage() {
               <Text fontSize="2xl" fontWeight="bold">Identities</Text>
               <Button
                 colorPalette="blue"
-                onClick={onOpen}
+                onClick={() => {
+                  console.log('Create New clicked, setting showModal to true');
+                  setShowModal(true);
+                }}
               >
                 <FiPlus /> Create New
               </Button>
@@ -191,8 +196,8 @@ function IdentitiesPage() {
       </Box>
       
       <NewIdentityModal
-        isOpen={isOpen}
-        onClose={onClose}
+        isOpen={showModal}
+        onClose={() => setShowModal(false)}
         onSave={handleSaveIdentity}
       />
     </>
