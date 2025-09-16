@@ -7,20 +7,19 @@ import {
   Text, 
   IconButton,
   Badge,
-  useToast,
-  useColorModeValue,
   useDisclosure,
   Table,
-  Thead,
-  Tbody,
-  Tr,
-  Th,
-  Td,
-  TableContainer
+  
+  
+  
+  
+  
+  
 } from '@chakra-ui/react';
 import { FiPlus, FiCopy, FiTrash2 } from 'react-icons/fi';
 import { nip19 } from 'nostr-tools';
 import NewIdentityModal from '../components/NewIdentityModal';
+import { toaster } from '../components/ui/toaster';
 
 interface Identity {
   id: string;
@@ -33,9 +32,8 @@ interface Identity {
 function IdentitiesPage() {
   const [identities, setIdentities] = useState<Identity[]>([]);
   const { isOpen, onOpen, onClose } = useDisclosure();
-  const toast = useToast();
-  const bgColor = useColorModeValue('white', 'gray.800');
-  const borderColor = useColorModeValue('gray.200', 'gray.600');
+  const bgColor = 'white';
+  const borderColor = 'gray.200';
 
   useEffect(() => {
     const stored = localStorage.getItem('nostr-identities');
@@ -70,18 +68,18 @@ function IdentitiesPage() {
   const deleteIdentity = (id: string) => {
     const filtered = identities.filter(i => i.id !== id);
     saveIdentities(filtered);
-    toast({
+    toaster.create({
       title: 'Identity deleted',
-      status: 'info',
+      type: 'info',
       duration: 2000,
     });
   };
 
   const copyToClipboard = (text: string, label: string) => {
     navigator.clipboard.writeText(text);
-    toast({
+    toaster.create({
       title: `${label} copied`,
-      status: 'info',
+      type: 'info',
       duration: 1500,
     });
   };
@@ -96,95 +94,97 @@ function IdentitiesPage() {
           border="1px solid"
           borderColor={borderColor}
         >
-          <VStack align="stretch" spacing={4}>
+          <VStack align="stretch" gap={4}>
             <HStack justify="space-between">
               <Text fontSize="2xl" fontWeight="bold">Identities</Text>
               <Button
-                leftIcon={<FiPlus />}
-                colorScheme="blue"
+                colorPalette="blue"
                 onClick={onOpen}
               >
-                Create New
+                <FiPlus /> Create New
               </Button>
             </HStack>
 
             <Box overflowX="auto">
-              <Table variant="simple">
-                <Thead>
-                  <Tr>
-                    <Th>Source</Th>
-                    <Th>Public Key (npub)</Th>
-                    <Th>Private Key</Th>
-                    <Th>Actions</Th>
-                  </Tr>
-                </Thead>
-                <Tbody>
+              <Table.Root>
+                <Table.Header>
+                  <Table.Row>
+                    <Table.ColumnHeader>Source</Table.ColumnHeader>
+                    <Table.ColumnHeader>Public Key (npub)</Table.ColumnHeader>
+                    <Table.ColumnHeader>Private Key</Table.ColumnHeader>
+                    <Table.ColumnHeader>Actions</Table.ColumnHeader>
+                  </Table.Row>
+                </Table.Header>
+                <Table.Body>
                   {identities.map((identity) => (
-                    <Tr key={identity.id}>
-                      <Td>
+                    <Table.Row key={identity.id}>
+                      <Table.Cell>
                         <Badge
-                          colorScheme={
+                          colorPalette={
                             identity.source === 'generated' ? 'green' : 
                             identity.source === 'nsec' ? 'blue' : 'purple'
                           }
                         >
                           {identity.source}
                         </Badge>
-                      </Td>
-                      <Td>
+                      </Table.Cell>
+                      <Table.Cell>
                         <HStack>
                           <Text fontSize="sm" fontFamily="mono" noOfLines={1} maxW="300px">
                             {identity.npub}
                           </Text>
                           <IconButton
                             aria-label="Copy npub"
-                            icon={<FiCopy />}
                             size="sm"
                             variant="ghost"
                             onClick={() => copyToClipboard(identity.npub, 'npub')}
-                          />
+                          >
+                            <FiCopy />
+                          </IconButton>
                         </HStack>
-                      </Td>
-                      <Td>
+                      </Table.Cell>
+                      <Table.Cell>
                         {identity.nsec ? (
                           <HStack>
                             <Text fontSize="sm">nsec</Text>
                             <IconButton
                               aria-label="Copy nsec"
-                              icon={<FiCopy />}
                               size="sm"
                               variant="ghost"
-                              colorScheme="orange"
+                              colorPalette="orange"
                               onClick={() => copyToClipboard(identity.nsec!, 'nsec')}
-                            />
+                            >
+                              <FiCopy />
+                            </IconButton>
                           </HStack>
                         ) : (
                           <Text fontSize="sm" color="gray.500">Not available</Text>
                         )}
-                      </Td>
-                      <Td>
+                      </Table.Cell>
+                      <Table.Cell>
                         <IconButton
                           aria-label="Delete identity"
-                          icon={<FiTrash2 />}
                           size="sm"
                           variant="ghost"
-                          colorScheme="red"
+                          colorPalette="red"
                           onClick={() => deleteIdentity(identity.id)}
-                        />
-                      </Td>
-                    </Tr>
+                        >
+                          <FiTrash2 />
+                        </IconButton>
+                      </Table.Cell>
+                    </Table.Row>
                   ))}
                   {identities.length === 0 && (
-                    <Tr>
-                      <Td colSpan={4}>
+                    <Table.Row>
+                      <Table.Cell colSpan={4}>
                         <Text textAlign="center" color="gray.500">
                           No identities yet. Create your first identity to get started.
                         </Text>
-                      </Td>
-                    </Tr>
+                      </Table.Cell>
+                    </Table.Row>
                   )}
-                </Tbody>
-              </Table>
+                </Table.Body>
+              </Table.Root>
             </Box>
           </VStack>
         </Box>

@@ -1,5 +1,13 @@
 import React, { useState } from 'react';
 import {
+  Button,
+  VStack,
+  Input,
+  Text,
+  Field,
+} from '@chakra-ui/react';
+import { RadioGroup, Radio } from '../components/ui/radio';
+import {
   Modal,
   ModalOverlay,
   ModalContent,
@@ -7,17 +15,7 @@ import {
   ModalFooter,
   ModalBody,
   ModalCloseButton,
-  Button,
-  VStack,
-  Input,
-  Text,
-  Radio,
-  RadioGroup,
-  FormControl,
-  FormLabel,
-  FormErrorMessage,
-  useToast,
-} from '@chakra-ui/react';
+} from '../components/ui/modal';
 import { SimpleSigner, ExtensionSigner } from 'applesauce-signers/signers';
 import { generateSecretKey, getPublicKey, nip19 } from 'nostr-tools';
 
@@ -31,12 +29,13 @@ interface NewIdentityModalProps {
   }) => void;
 }
 
+import { toaster } from '../components/ui/toaster';
+
 function NewIdentityModal({ isOpen, onClose, onSave }: NewIdentityModalProps) {
   const [method, setMethod] = useState<'generate' | 'nsec' | 'extension'>('generate');
   const [nsecInput, setNsecInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
-  const toast = useToast();
 
   const handleGenerate = async () => {
     try {
@@ -54,10 +53,10 @@ function NewIdentityModal({ isOpen, onClose, onSave }: NewIdentityModalProps) {
         source: 'generated',
       });
       
-      toast({
+      toaster.create({
         title: 'Identity created',
         description: 'New keys generated successfully',
-        status: 'success',
+        type: 'success',
         duration: 3000,
       });
       
@@ -96,10 +95,10 @@ function NewIdentityModal({ isOpen, onClose, onSave }: NewIdentityModalProps) {
         source: 'nsec',
       });
       
-      toast({
+      toaster.create({
         title: 'Identity imported',
         description: 'Keys imported successfully',
-        status: 'success',
+        type: 'success',
         duration: 3000,
       });
       
@@ -132,10 +131,10 @@ function NewIdentityModal({ isOpen, onClose, onSave }: NewIdentityModalProps) {
         source: 'signer',
       });
       
-      toast({
+      toaster.create({
         title: 'Connected to extension',
         description: 'Successfully connected to Nostr extension',
-        status: 'success',
+        type: 'success',
         duration: 3000,
       });
       
@@ -177,11 +176,11 @@ function NewIdentityModal({ isOpen, onClose, onSave }: NewIdentityModalProps) {
         <ModalHeader>New Identity</ModalHeader>
         <ModalCloseButton />
         <ModalBody>
-          <VStack spacing={4} align="stretch">
-            <RadioGroup value={method} onChange={(val) => setMethod(val as any)}>
-              <VStack align="stretch" spacing={3}>
+          <VStack gap={4} align="stretch">
+            <RadioGroup.Root value={method} onValueChange={(e) => setMethod(e.value as any)}>
+              <VStack align="stretch" gap={3}>
                 <Radio value="generate">
-                  <VStack align="start" spacing={0}>
+                  <VStack align="start" gap={0}>
                     <Text fontWeight="medium">Generate keys</Text>
                     <Text fontSize="sm" color="gray.500">
                       Generate new Nostr keys
@@ -190,7 +189,7 @@ function NewIdentityModal({ isOpen, onClose, onSave }: NewIdentityModalProps) {
                 </Radio>
                 
                 <Radio value="nsec">
-                  <VStack align="start" spacing={0}>
+                  <VStack align="start" gap={0}>
                     <Text fontWeight="medium">Enter nsec</Text>
                     <Text fontSize="sm" color="gray.500">
                       Use existing Nostr keys
@@ -199,7 +198,7 @@ function NewIdentityModal({ isOpen, onClose, onSave }: NewIdentityModalProps) {
                 </Radio>
                 
                 <Radio value="extension">
-                  <VStack align="start" spacing={0}>
+                  <VStack align="start" gap={0}>
                     <Text fontWeight="medium">Login with extension</Text>
                     <Text fontSize="sm" color="gray.500">
                       Use Nostr web extension
@@ -207,19 +206,19 @@ function NewIdentityModal({ isOpen, onClose, onSave }: NewIdentityModalProps) {
                   </VStack>
                 </Radio>
               </VStack>
-            </RadioGroup>
+            </RadioGroup.Root>
 
             {method === 'nsec' && (
-              <FormControl isInvalid={!!error}>
-                <FormLabel>Enter your nsec</FormLabel>
+              <Field.Root invalid={!!error}>
+                <Field.Label>Enter your nsec</Field.Label>
                 <Input
                   type="password"
                   placeholder="nsec1..."
                   value={nsecInput}
                   onChange={(e) => setNsecInput(e.target.value)}
                 />
-                <FormErrorMessage>{error}</FormErrorMessage>
-              </FormControl>
+                <Field.ErrorText>{error}</Field.ErrorText>
+              </Field.Root>
             )}
 
             {method === 'extension' && error && (
@@ -241,9 +240,9 @@ function NewIdentityModal({ isOpen, onClose, onSave }: NewIdentityModalProps) {
             Cancel
           </Button>
           <Button 
-            colorScheme="blue" 
+            colorPalette="blue" 
             onClick={handleSubmit}
-            isLoading={isLoading}
+            loading={isLoading}
           >
             {method === 'generate' ? 'Generate' :
              method === 'nsec' ? 'Import' :

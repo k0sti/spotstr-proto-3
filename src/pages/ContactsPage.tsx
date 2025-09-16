@@ -5,11 +5,16 @@ import {
   VStack,
   HStack,
   Text,
-  Avatar,
-  useColorModeValue,
   IconButton,
-  useToast,
   Input,
+  Field,
+  useDisclosure,
+  Table,
+} from '@chakra-ui/react';
+import { FiPlus, FiCopy, FiTrash2 } from 'react-icons/fi';
+import { toaster } from '../components/ui/toaster';
+import { Avatar } from '../components/ui/avatar';
+import {
   Modal,
   ModalOverlay,
   ModalContent,
@@ -17,18 +22,7 @@ import {
   ModalBody,
   ModalFooter,
   ModalCloseButton,
-  FormControl,
-  FormLabel,
-  useDisclosure,
-  Table,
-  Thead,
-  Tbody,
-  Tr,
-  Th,
-  Td,
-  TableContainer
-} from '@chakra-ui/react';
-import { FiPlus, FiCopy, FiTrash2 } from 'react-icons/fi';
+} from '../components/ui/modal';
 
 // Mock Nostr functions - to be replaced with applesauce later
 const nip19 = {
@@ -75,15 +69,14 @@ function ContactsPage() {
   const [newContactNpub, setNewContactNpub] = useState('');
   const [newContactName, setNewContactName] = useState('');
   const { isOpen, onOpen, onClose } = useDisclosure();
-  const toast = useToast();
-  const bgColor = useColorModeValue('white', 'gray.800');
-  const borderColor = useColorModeValue('gray.200', 'gray.600');
+  const bgColor = 'white';
+  const borderColor = 'gray.200';
 
   const copyToClipboard = (text: string, label: string) => {
     navigator.clipboard.writeText(text);
-    toast({
+    toaster.create({
       title: `${label} copied`,
-      status: 'info',
+      type: 'info',
       duration: 1500,
     });
   };
@@ -119,15 +112,15 @@ function ContactsPage() {
       setNewContactName('');
       onClose();
 
-      toast({
+      toaster.create({
         title: 'Contact added',
-        status: 'success',
+        type: 'success',
         duration: 2000,
       });
     } catch (error) {
-      toast({
+      toaster.create({
         title: 'Invalid public key or npub',
-        status: 'error',
+        type: 'error',
         duration: 3000,
       });
     }
@@ -135,9 +128,9 @@ function ContactsPage() {
 
   const removeContact = (id: string) => {
     setContacts(contacts.filter(c => c.id !== id));
-    toast({
+    toaster.create({
       title: 'Contact removed',
-      status: 'info',
+      type: 'info',
       duration: 2000,
     });
   };
@@ -151,78 +144,79 @@ function ContactsPage() {
         border="1px solid"
         borderColor={borderColor}
       >
-        <VStack align="stretch" spacing={4}>
+        <VStack align="stretch" gap={4}>
           <HStack justify="space-between">
             <Text fontSize="2xl" fontWeight="bold">Contacts</Text>
             <Button
-              leftIcon={<FiPlus />}
-              colorScheme="blue"
+              colorPalette="blue"
               onClick={onOpen}
             >
-              Add Contact
+              <FiPlus /> Add Contact
             </Button>
           </HStack>
 
           <Box overflowX="auto">
-            <Table variant="simple">
-              <Thead>
-                <Tr>
-                  <Th>Profile</Th>
-                  <Th>Display Name</Th>
-                  <Th>Public Key (npub)</Th>
-                  <Th>Actions</Th>
-                </Tr>
-              </Thead>
-              <Tbody>
+            <Table.Root>
+              <Table.Header>
+                <Table.Row>
+                  <Table.ColumnHeader>Profile</Table.ColumnHeader>
+                  <Table.ColumnHeader>Display Name</Table.ColumnHeader>
+                  <Table.ColumnHeader>Public Key (npub)</Table.ColumnHeader>
+                  <Table.ColumnHeader>Actions</Table.ColumnHeader>
+                </Table.Row>
+              </Table.Header>
+              <Table.Body>
                 {contacts.map((contact) => (
-                  <Tr key={contact.id}>
-                    <Td>
+                  <Table.Row key={contact.id}>
+                    <Table.Cell>
                       <Avatar
                         size="sm"
                         src={contact.profileImage}
                         name={contact.displayName}
                       />
-                    </Td>
-                    <Td>
+                    </Table.Cell>
+                    <Table.Cell>
                       <Text fontWeight="medium">{contact.displayName}</Text>
-                    </Td>
-                    <Td>
+                    </Table.Cell>
+                    <Table.Cell>
                       <HStack>
                         <Text fontSize="sm" fontFamily="mono" noOfLines={1} maxW="400px">
                           {contact.npub}
                         </Text>
                         <IconButton
                           aria-label="Copy npub"
-                          icon={<FiCopy />}
                           size="sm"
                           variant="ghost"
                           onClick={() => copyToClipboard(contact.npub, 'npub')}
-                        />
+                        >
+                          <FiCopy />
+                        </IconButton>
                       </HStack>
-                    </Td>
-                    <Td>
+                    </Table.Cell>
+                    <Table.Cell>
                       <IconButton
                         aria-label="Remove contact"
-                        icon={<FiTrash2 />}
                         size="sm"
                         variant="ghost"
-                        colorScheme="red"
+                        colorPalette="red"
                         onClick={() => removeContact(contact.id)}
-                      />
-                    </Td>
-                  </Tr>
+                      >
+                        <FiTrash2 />
+                      </IconButton>
+                    </Table.Cell>
+                  </Table.Row>
                 ))}
                 {contacts.length === 0 && (
-                  <Tr>
-                    <Td colSpan={4}>
+                  <Table.Row>
+                    <Table.Cell colSpan={4}>
                       <Text textAlign="center" color="gray.500">
                         No contacts yet. Add your first contact to get started.
                       </Text>
-                    </Td>
-                  </Tr>
+                    </Table.Cell>
+                  </Table.Row>
                 )}
-              </Tbody>
-            </Table>
+              </Table.Body>
+            </Table.Root>
           </Box>
         </VStack>
       </Box>
@@ -233,23 +227,23 @@ function ContactsPage() {
           <ModalHeader>Add New Contact</ModalHeader>
           <ModalCloseButton />
           <ModalBody>
-            <VStack spacing={4}>
-              <FormControl>
-                <FormLabel>Display Name</FormLabel>
+            <VStack gap={4}>
+              <Field.Root>
+                <Field.Label>Display Name</Field.Label>
                 <Input
                   placeholder="Enter contact name"
                   value={newContactName}
                   onChange={(e) => setNewContactName(e.target.value)}
                 />
-              </FormControl>
-              <FormControl isRequired>
-                <FormLabel>Public Key (npub or hex)</FormLabel>
+              </Field.Root>
+              <Field.Root required>
+                <Field.Label>Public Key (npub or hex)</Field.Label>
                 <Input
                   placeholder="npub1... or hex public key"
                   value={newContactNpub}
                   onChange={(e) => setNewContactNpub(e.target.value)}
                 />
-              </FormControl>
+              </Field.Root>
             </VStack>
           </ModalBody>
           <ModalFooter>
@@ -257,9 +251,9 @@ function ContactsPage() {
               Cancel
             </Button>
             <Button 
-              colorScheme="blue" 
+              colorPalette="blue" 
               onClick={addContact}
-              isDisabled={!newContactNpub}
+              disabled={!newContactNpub}
             >
               Add Contact
             </Button>

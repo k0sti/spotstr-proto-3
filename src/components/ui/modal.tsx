@@ -1,0 +1,33 @@
+import React from 'react';
+import { Dialog } from '@chakra-ui/react';
+
+interface ModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  size?: string;
+  children: React.ReactNode;
+}
+
+export function Modal({ isOpen, onClose, size = 'md', children }: ModalProps) {
+  return (
+    <Dialog.Root 
+      open={isOpen} 
+      onOpenChange={(e) => !e.open && onClose()}
+      size={size}
+    >
+      <Dialog.Backdrop />
+      <Dialog.Positioner>
+        <Dialog.Content>
+          {children}
+        </Dialog.Content>
+      </Dialog.Positioner>
+    </Dialog.Root>
+  );
+}
+
+export const ModalOverlay = Dialog.Backdrop;
+export const ModalContent = React.Fragment;
+export const ModalHeader = Dialog.Header;
+export const ModalCloseButton = Dialog.CloseTrigger;
+export const ModalBody = Dialog.Body;
+export const ModalFooter = Dialog.Footer;

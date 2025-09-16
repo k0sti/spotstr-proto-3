@@ -5,16 +5,15 @@ import {
   VStack,
   HStack,
   Text,
-  useColorModeValue,
   Badge,
   IconButton,
   Table,
-  Thead,
-  Tbody,
-  Tr,
-  Th,
-  Td,
-  TableContainer
+  
+  
+  
+  
+  
+  
 } from '@chakra-ui/react';
 import { FiPlus, FiMapPin, FiEdit2, FiTrash2 } from 'react-icons/fi';
 
@@ -59,8 +58,8 @@ function LocationsPage() {
     }
   ]);
 
-  const bgColor = useColorModeValue('white', 'gray.800');
-  const borderColor = useColorModeValue('gray.200', 'gray.600');
+  const bgColor = 'white';
+  const borderColor = 'gray.200';
 
   const formatTimestamp = (timestamp: string) => {
     const date = new Date(timestamp);
@@ -89,85 +88,86 @@ function LocationsPage() {
         border="1px solid"
         borderColor={borderColor}
       >
-        <VStack align="stretch" spacing={4}>
+        <VStack align="stretch" gap={4}>
           <HStack justify="space-between">
             <Text fontSize="2xl" fontWeight="bold">Locations</Text>
             <Button
-              leftIcon={<FiPlus />}
-              colorScheme="blue"
+              colorPalette="blue"
               onClick={addDummyLocation}
             >
-              Add Location
+              <FiPlus /> Add Location
             </Button>
           </HStack>
 
           <Box overflowX="auto">
-            <Table variant="simple">
-              <Thead>
-                <Tr>
-                  <Th>Name</Th>
-                  <Th>Coordinates</Th>
-                  <Th>Accuracy</Th>
-                  <Th>Timestamp</Th>
-                  <Th>Status</Th>
-                  <Th>Actions</Th>
-                </Tr>
-              </Thead>
-              <Tbody>
+            <Table.Root>
+              <Table.Header>
+                <Table.Row>
+                  <Table.ColumnHeader>Name</Table.ColumnHeader>
+                  <Table.ColumnHeader>Coordinates</Table.ColumnHeader>
+                  <Table.ColumnHeader>Accuracy</Table.ColumnHeader>
+                  <Table.ColumnHeader>Timestamp</Table.ColumnHeader>
+                  <Table.ColumnHeader>Status</Table.ColumnHeader>
+                  <Table.ColumnHeader>Actions</Table.ColumnHeader>
+                </Table.Row>
+              </Table.Header>
+              <Table.Body>
                 {locations.map((location) => (
-                  <Tr key={location.id}>
-                    <Td>
+                  <Table.Row key={location.id}>
+                    <Table.Cell>
                       <HStack>
                         <FiMapPin />
                         <Text fontWeight="medium">{location.name}</Text>
                       </HStack>
-                    </Td>
-                    <Td>
+                    </Table.Cell>
+                    <Table.Cell>
                       <Text fontSize="sm" fontFamily="mono">
                         {location.latitude.toFixed(4)}, {location.longitude.toFixed(4)}
                       </Text>
-                    </Td>
-                    <Td>
+                    </Table.Cell>
+                    <Table.Cell>
                       <Text fontSize="sm">{location.accuracy}m</Text>
-                    </Td>
-                    <Td>
+                    </Table.Cell>
+                    <Table.Cell>
                       <Text fontSize="sm">{formatTimestamp(location.timestamp)}</Text>
-                    </Td>
-                    <Td>
-                      <Badge colorScheme={location.shared ? 'green' : 'gray'}>
+                    </Table.Cell>
+                    <Table.Cell>
+                      <Badge colorPalette={location.shared ? 'green' : 'gray'}>
                         {location.shared ? 'Shared' : 'Private'}
                       </Badge>
-                    </Td>
-                    <Td>
-                      <HStack spacing={1}>
+                    </Table.Cell>
+                    <Table.Cell>
+                      <HStack gap={1}>
                         <IconButton
                           aria-label="Edit location"
-                          icon={<FiEdit2 />}
                           size="sm"
                           variant="ghost"
-                        />
+                        >
+                          <FiEdit2 />
+                        </IconButton>
                         <IconButton
                           aria-label="Delete location"
-                          icon={<FiTrash2 />}
                           size="sm"
                           variant="ghost"
-                          colorScheme="red"
-                        />
+                          colorPalette="red"
+                        >
+                          <FiTrash2 />
+                        </IconButton>
                       </HStack>
-                    </Td>
-                  </Tr>
+                    </Table.Cell>
+                  </Table.Row>
                 ))}
                 {locations.length === 0 && (
-                  <Tr>
-                    <Td colSpan={6}>
+                  <Table.Row>
+                    <Table.Cell colSpan={6}>
                       <Text textAlign="center" color="gray.500">
                         No locations yet. Create your first location to get started.
                       </Text>
-                    </Td>
-                  </Tr>
+                    </Table.Cell>
+                  </Table.Row>
                 )}
-              </Tbody>
-            </Table>
+              </Table.Body>
+            </Table.Root>
           </Box>
         </VStack>
       </Box>

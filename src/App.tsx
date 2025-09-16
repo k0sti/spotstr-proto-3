@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { Box, Flex, IconButton, Text, useColorModeValue } from '@chakra-ui/react';
+import { Box, Flex, IconButton, Text } from '@chakra-ui/react';
 import { FiUser, FiMapPin, FiUsers, FiSettings } from 'react-icons/fi';
 import MapBackground from './components/MapBackground';
 import IdentitiesPage from './pages/IdentitiesPage';
@@ -15,8 +15,8 @@ interface MapBackgroundRef {
 
 function App() {
   const [currentPage, setCurrentPage] = useState<Page>(null);
-  const bgColor = useColorModeValue('white', 'gray.800');
-  const borderColor = useColorModeValue('gray.200', 'gray.600');
+  const bgColor = 'white';
+  const borderColor = 'gray.200';
   const mapRef = useRef<MapBackgroundRef>(null);
 
   const handlePageChange = (page: Page) => {
@@ -54,32 +54,36 @@ function App() {
         <Flex gap={2}>
           <IconButton
             aria-label="Identities"
-            icon={<FiUser />}
             onClick={() => handlePageChange('identities')}
-            colorScheme={currentPage === 'identities' ? 'blue' : 'gray'}
+            colorPalette={currentPage === 'identities' ? 'blue' : 'gray'}
             variant={currentPage === 'identities' ? 'solid' : 'ghost'}
-          />
+          >
+            <FiUser />
+          </IconButton>
           <IconButton
             aria-label="Locations"
-            icon={<FiMapPin />}
             onClick={() => handlePageChange('locations')}
-            colorScheme={currentPage === 'locations' ? 'blue' : 'gray'}
+            colorPalette={currentPage === 'locations' ? 'blue' : 'gray'}
             variant={currentPage === 'locations' ? 'solid' : 'ghost'}
-          />
+          >
+            <FiMapPin />
+          </IconButton>
           <IconButton
             aria-label="Contacts"
-            icon={<FiUsers />}
             onClick={() => handlePageChange('contacts')}
-            colorScheme={currentPage === 'contacts' ? 'blue' : 'gray'}
+            colorPalette={currentPage === 'contacts' ? 'blue' : 'gray'}
             variant={currentPage === 'contacts' ? 'solid' : 'ghost'}
-          />
+          >
+            <FiUsers />
+          </IconButton>
           <IconButton
             aria-label="Settings"
-            icon={<FiSettings />}
             onClick={() => handlePageChange('settings')}
-            colorScheme={currentPage === 'settings' ? 'blue' : 'gray'}
+            colorPalette={currentPage === 'settings' ? 'blue' : 'gray'}
             variant={currentPage === 'settings' ? 'solid' : 'ghost'}
-          />
+          >
+            <FiSettings />
+          </IconButton>
         </Flex>
       </Flex>
 
