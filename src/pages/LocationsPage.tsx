@@ -66,7 +66,7 @@ function LocationsPage() {
     const date = new Date(timestamp);
     return date.toLocaleString();
   };
-
+  
   const addDummyLocation = () => {
     const newLocation: Location = {
       id: crypto.randomUUID(),
@@ -97,7 +97,7 @@ function LocationsPage() {
               colorScheme="blue"
               onClick={addDummyLocation}
             >
-              Create New
+              Add Location
             </Button>
           </HStack>
 

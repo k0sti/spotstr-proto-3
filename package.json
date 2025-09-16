@@ -24,6 +24,7 @@
     "applesauce-core": "^3.1.0",
     "framer-motion": "^12.23.13",
     "leaflet": "^1.9.4",
+    "ngeohash": "^0.6.3",
     "react": "18",
     "react-dom": "18",
     "react-icons": "^5.5.0",
