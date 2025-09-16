@@ -7,10 +7,10 @@ import LocationsPage from './pages/LocationsPage';
 import ContactsPage from './pages/ContactsPage';
 import SettingsPage from './pages/SettingsPage';
 
-type Page = 'identities' | 'locations' | 'contacts' | 'settings';
+type Page = 'identities' | 'locations' | 'contacts' | 'settings' | null;
 
 function App() {
-  const [currentPage, setCurrentPage] = useState<Page>('identities');
+  const [currentPage, setCurrentPage] = useState<Page>(null);
   const bgColor = useColorModeValue('white', 'gray.800');
   const borderColor = useColorModeValue('gray.200', 'gray.600');
 
@@ -33,35 +33,35 @@ function App() {
         zIndex={1000}
       >
         <Text fontSize="xl" fontWeight="bold">
-          Spot proto 4
+          Spotstr
         </Text>
         
         <Flex gap={2}>
           <IconButton
             aria-label="Identities"
             icon={<FiUser />}
-            onClick={() => setCurrentPage('identities')}
+            onClick={() => setCurrentPage(currentPage === 'identities' ? null : 'identities')}
             colorScheme={currentPage === 'identities' ? 'blue' : 'gray'}
             variant={currentPage === 'identities' ? 'solid' : 'ghost'}
           />
           <IconButton
             aria-label="Locations"
             icon={<FiMapPin />}
-            onClick={() => setCurrentPage('locations')}
+            onClick={() => setCurrentPage(currentPage === 'locations' ? null : 'locations')}
             colorScheme={currentPage === 'locations' ? 'blue' : 'gray'}
             variant={currentPage === 'locations' ? 'solid' : 'ghost'}
           />
           <IconButton
             aria-label="Contacts"
             icon={<FiUsers />}
-            onClick={() => setCurrentPage('contacts')}
+            onClick={() => setCurrentPage(currentPage === 'contacts' ? null : 'contacts')}
             colorScheme={currentPage === 'contacts' ? 'blue' : 'gray'}
             variant={currentPage === 'contacts' ? 'solid' : 'ghost'}
           />
           <IconButton
             aria-label="Settings"
             icon={<FiSettings />}
-            onClick={() => setCurrentPage('settings')}
+            onClick={() => setCurrentPage(currentPage === 'settings' ? null : 'settings')}
             colorScheme={currentPage === 'settings' ? 'blue' : 'gray'}
             variant={currentPage === 'settings' ? 'solid' : 'ghost'}
           />
@@ -76,11 +76,16 @@ function App() {
         bottom={0}
         overflow="auto"
         zIndex={999}
+        pointerEvents="none"
       >
-        {currentPage === 'identities' && <IdentitiesPage />}
-        {currentPage === 'locations' && <LocationsPage />}
-        {currentPage === 'contacts' && <ContactsPage />}
-        {currentPage === 'settings' && <SettingsPage />}
+        {currentPage && (
+          <Box pointerEvents="auto">
+            {currentPage === 'identities' && <IdentitiesPage />}
+            {currentPage === 'locations' && <LocationsPage />}
+            {currentPage === 'contacts' && <ContactsPage />}
+            {currentPage === 'settings' && <SettingsPage />}
+          </Box>
+        )}
       </Box>
     </Box>
   );
